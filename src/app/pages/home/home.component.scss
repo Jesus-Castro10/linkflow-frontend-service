@@ -1,0 +1,13 @@
+.home {
+  min-height: 100vh;
+  background-color: var(--bg);
+  padding: 2rem 1rem;
+
+  &__container {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+}

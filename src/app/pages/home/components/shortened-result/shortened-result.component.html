@@ -1,0 +1,13 @@
+<div class="result">
+  <div class="result__card">
+    <span class="result__label">Your short link is ready</span>
+    <div class="result__row">
+      <a class="result__url" [href]="result.shortUrl" target="_blank">{{
+        result.shortUrl
+      }}</a>
+      <button class="result__copy" (click)="copy()">
+        {{ copied ? "Copied!" : "Copy" }}
+      </button>
+    </div>
+  </div>
+</div>

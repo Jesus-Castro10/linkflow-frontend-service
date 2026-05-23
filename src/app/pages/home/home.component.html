@@ -1,0 +1,11 @@
+<div class="home">
+  <div class="home__container">
+    <app-hero-section></app-hero-section>
+    <app-shortener-form (shortened)="onShortened($event)"></app-shortener-form>
+    <app-shortened-result
+      *ngIf="result"
+      [result]="result"
+    ></app-shortened-result>
+    <app-recent-links [links]="recentLinks"></app-recent-links>
+  </div>
+</div>

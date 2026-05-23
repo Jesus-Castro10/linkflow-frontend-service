@@ -1,0 +1,111 @@
+# Implementación Linkflow Frontend Service
+
+El objetivo es construir la aplicación frontend tipo SaaS descrita en `docs/service.md` utilizando Angular y NgModules, con una arquitectura limpia y sin librerías externas de estilos (ni Tailwind, ni Bootstrap).
+
+## Plan Incremental
+
+Implementaremos el proyecto en las siguientes fases:
+
+1.  **Fase 1: Inicialización del Proyecto y Estructura Base**
+    *   Generar proyecto Angular desactivando `standalone` components.
+    *   Configurar SCSS global (`src/styles.scss`) con las variables y la paleta de colores especificada.
+    *   Crear la estructura de carpetas exacta solicitada en `docs/service.md`.
+
+2.  **Fase 2: Core, Shared Modules, Modelos y Servicios**
+    *   Crear e integrar `CoreModule` (`app.config.ts`).
+    *   Crear e integrar `SharedModule` y sus componentes visuales base (`loading-spinner`, `empty-banner`).
+    *   Definir los modelos (`shorten-request.model.ts`, `shorten-response.model.ts`).
+    *   Crear `ShortenerService` para consumir el endpoint `POST /shorten`.
+
+3.  **Fase 3: Páginas y Componentes**
+    *   **Home Page**: Layout, Hero, Formulario, Resultado, Historial de Links Recientes.
+    *   **Redirect Page**: Página de transición (loader) de 5 segundos.
+    *   **Not Found Page**: Página de error al no encontrar el link.
+    *   Configurar Lazy Loading para estas páginas en el `AppRoutingModule`.
+
+4.  **Fase 4: Infraestructura y CI/CD**
+    *   Crear los archivos de Terraform (`s3.tf`, `cloudfront.tf`, etc.).
+    *   Crear el script de deploy (`scripts/deploy.sh`) y el workflow de GitHub Actions (`.github/workflows/deploy.yml`).
+
+## Árbol de Archivos Propuesto
+
+El árbol de archivos que será creado en la Fase 1 será **exactamente** el especificado en el documento:
+
+```text
+src/
+  app/
+    app.module.ts
+    app.component.ts
+    app.component.html
+    app-routing.module.ts
+
+    core/
+      core.module.ts
+      config/
+        app.config.ts
+
+    shared/
+      shared.module.ts
+      components/
+        loading-spinner/
+        empty-banner/
+
+    pages/
+      home/
+        home.module.ts
+        home-routing.module.ts
+        home.component.ts
+        home.component.html
+        home.component.scss
+        components/
+          hero-section/
+          shortener-form/
+          shortened-result/
+          recent-links/
+
+      redirect/
+        redirect.module.ts
+        redirect-routing.module.ts
+        redirect.component.ts
+        redirect.component.html
+        redirect.component.scss
+        components/
+          redirect-loader/
+
+      not-found/
+        not-found.module.ts
+        not-found-routing.module.ts
+        not-found.component.ts
+        not-found.component.html
+        not-found.component.scss
+
+    services/
+      shortener.service.ts
+
+    models/
+      shorten-request.model.ts
+      shorten-response.model.ts
+
+  styles.scss
+
+terraform/
+  providers.tf
+  s3.tf
+  cloudfront.tf
+  variables.tf
+  outputs.tf
+
+.github/
+  workflows/
+    deploy.yml
+
+scripts/
+  deploy.sh
+```
+
+> [!IMPORTANT]
+> El proyecto requiere `NgModules`, por lo que a la hora de inicializar el proyecto Angular usaremos la flag `--standalone=false` para garantizar la compatibilidad con el diseño propuesto.
+
+## User Review Required
+
+Por favor revisa si el enfoque en fases y la estructura detallada están en línea con lo que esperas para esta primera etapa de análisis y propuesta. ¿Apruebas el plan para proceder con la Fase 1?

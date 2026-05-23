@@ -1,0 +1,24 @@
+<div class="form">
+  <div class="form__row">
+    <input
+      class="form__input"
+      [class.form__input--error]="urlControl.invalid && urlControl.touched"
+      type="url"
+      placeholder="https://your-long-url.com"
+      [formControl]="urlControl"
+      (keydown.enter)="submit()"
+    />
+    <button class="form__btn" [disabled]="loading" (click)="submit()">
+      <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+      <span *ngIf="!loading">Shorten</span>
+    </button>
+  </div>
+
+  <p class="form__error" *ngIf="error">{{ error }}</p>
+  <p
+    class="form__validation-error"
+    *ngIf="urlControl.invalid && urlControl.touched"
+  >
+    Please enter a valid URL.
+  </p>
+</div>

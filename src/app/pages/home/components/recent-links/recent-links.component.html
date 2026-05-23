@@ -1,0 +1,13 @@
+<div class="recent" *ngIf="links.length > 0">
+  <h2 class="recent__title">Recent Links</h2>
+  <div class="recent__list">
+    <div class="recent__item" *ngFor="let link of links">
+      <a class="recent__url" [href]="link.shortUrl" target="_blank">{{
+        link.shortUrl
+      }}</a>
+      <button class="recent__copy" (click)="copy(link.shortUrl)">
+        {{ copied === link.shortUrl ? "Copied!" : "Copy" }}
+      </button>
+    </div>
+  </div>
+</div>
