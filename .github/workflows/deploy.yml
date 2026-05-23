@@ -15,8 +15,13 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: "20"
+          cache: "npm"
+
+      - name: Inject environment variables
+        run: |
+          sed -i "s|SHORTENER_API_URL_PLACEHOLDER|${{ secrets.SHORTENER_API_URL }}|g" src/environments/environment.prod.ts
+          sed -i "s|REDIRECT_SERVICE_URL_PLACEHOLDER|${{ secrets.REDIRECT_SERVICE_URL }}|g" src/environments/environment.prod.ts
 
       - name: Install dependencies
         run: npm install

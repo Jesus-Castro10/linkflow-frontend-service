@@ -1,0 +1,5 @@
+export const environment = {
+  production: true,
+  SHORTENER_API_URL: 'SHORTENER_API_URL_PLACEHOLDER',
+  REDIRECT_SERVICE_URL: 'REDIRECT_SERVICE_URL_PLACEHOLDER'
+};
